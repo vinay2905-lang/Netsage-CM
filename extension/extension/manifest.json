@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "AI Hallucination Detector",
+  "version": "1.1",
+  "description": "Validates AI outputs for hallucinations using a local Judge Model API. Supports DeepSeek, ChatGPT, and Gemini.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "*://chat.deepseek.com/*",
+    "*://chatgpt.com/*",
+    "*://gemini.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://chat.deepseek.com/*",
+        "*://chatgpt.com/*",
+        "*://gemini.google.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "action": {
+    "default_title": "AI Hallucination Detector"
+  }
+}
